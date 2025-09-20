@@ -58,36 +58,6 @@ namespace pr1
             return resultMatrix;
         }
 
-        private void DisplayMatrixInDataGrid(double[,] matrix, DataGrid dataGrid)
-        {
-            if (matrix == null)
-            {
-                dataGrid.ItemsSource = null;
-                return;
-            }
-
-            int rows = matrix.GetLength(0);
-            int cols = matrix.GetLength(1);
-
-            DataTable table = new DataTable();
-
-            for (int j = 0; j < cols; j++)
-            {
-                table.Columns.Add($"Столбец {j}", typeof(string));
-            }
-
-            for (int i = 0; i < rows; i++)
-            {
-                DataRow row = table.NewRow();
-                for (int j = 0; j < cols; j++)
-                {
-                    row[j] = matrix[i, j].ToString("F2");
-                }
-                table.Rows.Add(row);
-            }
-            dataGrid.ItemsSource = table.DefaultView;
-        }
-
         private void btnCreateMatrix_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -100,9 +70,8 @@ namespace pr1
                     MessageBox.Show("Количество строк и столбцов должно быть больше 0", "Ошибка");
                     return;
                 }
-
                 originalMatrix = CreateRandomMatrix(rows, cols);
-                DisplayMatrixInDataGrid(originalMatrix, dataGridOriginal);
+                dataGridOriginal.ItemsSource = originalMatrix.ToDataTableTwo().DefaultView;
 
             }
             catch (FormatException)
@@ -134,7 +103,7 @@ namespace pr1
 
                 if (resultMatrix != null)
                 {
-                    DisplayMatrixInDataGrid(resultMatrix, dataGridResult);
+                    dataGridResult.ItemsSource = resultMatrix.ToDataTableTwo().DefaultView;
                 }
             }
             catch (FormatException)
